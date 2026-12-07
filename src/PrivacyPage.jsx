@@ -1,11 +1,10 @@
 import wordmark from "./assets/heya-wordmark.svg";
 import "./App.css";
+import { ABN, COMPANY } from "./company";
 
 // Company details from the owner, 26 Nov 2026. Written for the Australian
 // Privacy Principles; have it reviewed before publishing. Never name the
 // card payment provider.
-const COMPANY = "Hida Pos Pty Ltd";
-const ABN = "72 655 096 585";
 const EMAIL = "admin@heyapos.com";
 const UPDATED = "26 November 2026";
 
@@ -167,8 +166,8 @@ function Privacy() {
       </main>
       <footer className="site-footer wrap">
         <span className="footer-links">
-          Heya POS © {new Date().getFullYear()}. Proudly Australian-owned and
-          operated.
+          © {new Date().getFullYear()} {COMPANY}, trading as Heya POS. ABN {ABN}
+          . Proudly Australian-owned and operated.
         </span>
       </footer>
     </>
