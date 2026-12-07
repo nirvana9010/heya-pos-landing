@@ -18,6 +18,7 @@ import {
 import wordmark from "./assets/heya-wordmark.svg";
 import salonReception from "./assets/salon-reception.webp";
 import "./App.css";
+import { ABN, COMPANY } from "./company";
 
 const PHONE_LABEL = "0423 291 930";
 const PHONE_LINK = "tel:+61423291930";
@@ -675,8 +676,8 @@ function App() {
           </a>
           <div className="footer-links">
             <span>
-              Heya POS © {new Date().getFullYear()}. Proudly Australian-owned
-              and operated.
+              © {new Date().getFullYear()} {COMPANY}, trading as Heya POS. ABN{" "}
+              {ABN}. Proudly Australian-owned and operated.
             </span>
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
