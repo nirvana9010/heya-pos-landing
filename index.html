@@ -21,7 +21,28 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Board #1562: what a reader that never runs the app (a search or
+         partner check) sees; React replaces it on load. -->
+    <div id="root">
+      <main style="max-width: 720px; margin: 64px auto; padding: 0 24px">
+        <h1>Heya POS: salon bookings, payments and client care</h1>
+        <p>
+          Heya brings a salon's bookings, payments and clients together. Every
+          salon gets its own booking site where clients see its services and
+          prices and book online, with texts and emails to confirm and remind
+          them.
+        </p>
+        <ul>
+          <li><a href="https://visit.heyapos.com/demo/booking">Try our demo salon's booking page</a></li>
+          <li><a href="https://hub.heyapos.com/start">Start a 14-day free trial</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+        </ul>
+        <p>
+          &copy; Hida Pos Pty Ltd, trading as Heya POS. ABN 72 655 096 585.
+          Australian-owned and operated.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
