@@ -496,7 +496,16 @@ function App() {
                   "A client books online: picks a service, a stylist and a time, and the booking is confirmed.",
                 caption: "Booking online at our demo salon.",
               }}
-            />
+            >
+              <p className="section-copy">
+                <a
+                  className="text-link"
+                  href="https://visit.heyapos.com/demo/booking"
+                >
+                  Try our demo salon's booking page
+                </a>
+              </p>
+            </Showcase>
             <Showcase
               id="calendar"
               eyebrow="Calendar"
