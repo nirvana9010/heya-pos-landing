@@ -7,6 +7,11 @@
       "permanent": false
     },
     {
+      "source": "/taptopay",
+      "destination": "https://github.com/Heyapos/pos-app-releases/releases/latest/download/pos-app-taptopay.apk",
+      "permanent": false
+    },
+    {
       "source": "/staging-apk",
       "destination": "https://heya-merchant-staging.vercel.app/downloads/pos-app-staging.apk",
       "permanent": false
