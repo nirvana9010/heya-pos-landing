@@ -1,0 +1,41 @@
+{
+  "messages": {
+    "duration": 22,
+    "steps": [
+      1.3,
+      4.04,
+      10.68
+    ]
+  },
+  "text-credits": {
+    "duration": 15.94,
+    "steps": [
+      1.5,
+      5.74
+    ]
+  },
+  "products": {
+    "duration": 29.62,
+    "steps": [
+      1.4,
+      5.42,
+      14.99
+    ]
+  },
+  "calendar": {
+    "duration": 22.03,
+    "steps": [
+      1.5,
+      8.61,
+      11.7
+    ]
+  },
+  "promotions": {
+    "duration": 34.77,
+    "steps": [
+      1.2,
+      11.62,
+      16.42
+    ]
+  }
+}

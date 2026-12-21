@@ -20,7 +20,15 @@ export function Wordmark() {
  * videos at once); otherwise its last frame shows as a picture. With reduced
  * motion it never plays by itself and offers a play control instead.
  */
-export function Clip({ name, label, phone = false, width, height }) {
+export function Clip({
+  name,
+  label,
+  phone = false,
+  width,
+  height,
+  videoRef,
+  onTimeUpdate,
+}) {
   const box = useRef(null);
   const [near, setNear] = useState(false);
   const [still, setStill] = useState(false);
@@ -51,6 +59,8 @@ export function Clip({ name, label, phone = false, width, height }) {
     <div ref={box} className="clip-box">
       {near || still ? (
         <video
+          ref={videoRef}
+          onTimeUpdate={onTimeUpdate}
           className="clip"
           {...size}
           muted
@@ -105,9 +115,11 @@ export function Showcase({
             phone={phone}
             width={clip.width}
             height={clip.height}
+            videoRef={clip.videoRef}
+            onTimeUpdate={clip.onTimeUpdate}
           />
         </div>
-        <figcaption>{clip.caption}</figcaption>
+        {clip.caption ? <figcaption>{clip.caption}</figcaption> : null}
       </figure>
       <div className="feature-copy">
         <p className="eyebrow">{eyebrow}</p>
