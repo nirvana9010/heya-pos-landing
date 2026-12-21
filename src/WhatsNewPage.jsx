@@ -238,6 +238,10 @@ function WhatsNew() {
           <p className="section-copy">
             Message us and we will show you. We speak English and Vietnamese.
           </p>
+          <p className="section-copy">
+            Our hours are reduced over the holidays, so we may take a little
+            longer to reply.
+          </p>
           <div className="whats-new-help-actions">
             <a className="button" href={WHATSAPP_LINK}>
               Message us on WhatsApp
