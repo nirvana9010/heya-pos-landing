@@ -15,16 +15,18 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import wordmark from "./assets/heya-wordmark.svg";
 import salonReception from "./assets/salon-reception.webp";
 import "./App.css";
-import { ABN, COMPANY } from "./company";
-
-const PHONE_LABEL = "0423 291 930";
-const PHONE_LINK = "tel:+61423291930";
-const WHATSAPP_LINK = "https://wa.me/61423291930";
-// The new-salon setup form (heyapos.com/start redirects here too).
-const START_URL = "https://hub.heyapos.com/start";
+import { Clip, Showcase, Wordmark } from "./site";
+import { useReveal } from "./hooks/use-reveal";
+import {
+  ABN,
+  COMPANY,
+  PHONE_LABEL,
+  PHONE_LINK,
+  START_URL,
+  WHATSAPP_LINK,
+} from "./company";
 
 // The seat price salons are billed (heya-pos apps/api/src/billing/
 // seat-pricing.ts: BASE_CENTS, INCLUDED_SEATS, EXTRA_SEAT_CENTS, plus GST).
@@ -153,100 +155,6 @@ function FeatureList({ items }) {
   );
 }
 
-function Wordmark() {
-  return (
-    <img
-      className="wordmark"
-      src={wordmark}
-      alt="Heya"
-      width="147"
-      height="70"
-    />
-  );
-}
-
-/** Fades sections in as they scroll into view (none with reduced motion). */
-function useReveal() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-    document.documentElement.classList.add("can-reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    document
-      .querySelectorAll("[data-reveal]")
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-}
-
-/**
- * A short looping product clip from the Heya demo salon. The video exists
- * only while the clip is near the screen (a browser decodes only a few
- * videos at once); otherwise its last frame shows as a picture. With reduced
- * motion it never plays by itself and offers a play control instead.
- */
-function Clip({ name, label, phone = false, width, height }) {
-  const box = useRef(null);
-  const [near, setNear] = useState(false);
-  const [still, setStill] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStill(true);
-      return;
-    }
-    if (!("IntersectionObserver" in window)) {
-      setNear(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => setNear(entry.isIntersecting),
-      { rootMargin: "120px 0px" },
-    );
-    observer.observe(box.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const size = width
-    ? { width, height }
-    : { width: phone ? 780 : 1280, height: phone ? 1560 : 800 };
-  const poster = `/clips/${name}-poster.jpg`;
-
-  return (
-    <div ref={box} className="clip-box">
-      {near || still ? (
-        <video
-          className="clip"
-          {...size}
-          muted
-          loop
-          playsInline
-          autoPlay={!still}
-          controls={still}
-          preload={still ? "none" : "auto"}
-          poster={poster}
-          aria-label={label}
-        >
-          <source src={`/clips/${name}.mp4`} type="video/mp4" />
-          <source src={`/clips/${name}.webm`} type="video/webm" />
-          <img src={`/clips/${name}.gif`} alt={label} />
-        </video>
-      ) : (
-        <img className="clip" {...size} src={poster} alt={label} />
-      )}
-    </div>
-  );
-}
-
 function Header({ onDemo }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
@@ -317,43 +225,6 @@ function Header({ onDemo }) {
         </button>
       </div>
     </header>
-  );
-}
-
-function Showcase({ id, eyebrow, title, text, clip, phone, flip, children }) {
-  return (
-    <div
-      className={flip ? "showcase is-flipped" : "showcase"}
-      id={id}
-      data-reveal
-    >
-      <figure className={phone ? "showcase-media is-phone" : "showcase-media"}>
-        <div
-          className={
-            phone
-              ? "device phone-device"
-              : clip.width
-                ? "device is-compact"
-                : "device"
-          }
-        >
-          <Clip
-            name={clip.name}
-            label={clip.label}
-            phone={phone}
-            width={clip.width}
-            height={clip.height}
-          />
-        </div>
-        <figcaption>{clip.caption}</figcaption>
-      </figure>
-      <div className="feature-copy">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="section-heading">{title}</h2>
-        <p className="section-copy">{text}</p>
-        {children}
-      </div>
-    </div>
   );
 }
 
