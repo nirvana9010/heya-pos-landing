@@ -25,15 +25,15 @@ const MAIN = [
     steps: [
       "Open Messages in the menu.",
       "Tap a customer to see their texts.",
-      "Type your reply and tap Send.",
+      "Type your reply, then tap Send reply.",
     ],
     extra: {
       clip: "text-credits",
       label: "Buying text credits in the pop-up.",
       title: "Buy text credits",
       steps: [
-        "Tap Buy credits.",
-        "Pick a pack. Bigger packs cost less per text.",
+        "In Messages, tap Buy credits.",
+        "Pick a pack. Bigger packs cost less, down to 3c a text.",
       ],
     },
   },
@@ -41,26 +41,26 @@ const MAIN = [
     id: "products",
     eyebrow: "Retail products",
     title: "Sell products in a few taps",
-    text: "Keep a list of your products and prices. Pick them at checkout and see what sold in Reports.",
+    text: "Keep a list of your products and prices, then pick them at checkout. No more typing prices.",
     clip: "products",
     label: "Adding a product, then picking it at checkout.",
     steps: [
-      "Add your products and prices once.",
-      "At checkout, tap Add product and pick it from the list.",
-      "Take payment as usual.",
+      "Open Products and tap Add product.",
+      "Type the name and price, then tap Save product.",
+      "At checkout, tap Add products and pick it from the list.",
     ],
   },
   {
     id: "calendar",
     eyebrow: "Calendar",
     title: "Move a booking to any day",
-    text: "Right-click a booking for quick actions. No more dragging across weeks.",
+    text: "On a computer, right-click a booking for quick actions. No more dragging across weeks.",
     clip: "calendar",
     label: "Moving a booking to another day from its right-click menu.",
     steps: [
-      "Right-click the booking.",
-      "Choose Move.",
-      "Go to the new day and tap the new time.",
+      "Right-click the booking and choose Move.",
+      "Go to the new day.",
+      "Tap the new time, then tap Move booking.",
     ],
   },
   {
@@ -71,9 +71,9 @@ const MAIN = [
     clip: "promotions",
     label: "Creating a Tuesday happy hour promotion.",
     steps: [
-      "Open Promotions and add a promotion.",
-      "Choose the discount and the services.",
-      "Pick the days and times, then save.",
+      "Open Marketing, then Promotions, and tap Create promotion.",
+      "Set the discount, for example 15% off.",
+      "Under When, choose Chosen days and times, pick the days and hours, then tap Create promotion.",
     ],
   },
   {
@@ -84,9 +84,9 @@ const MAIN = [
     clip: "staff-levels",
     label: "Setting a staff level and its service prices.",
     steps: [
-      "Set up your levels, for example Junior and Senior.",
-      "Choose each staff member's level.",
-      "Set the price of each service for each level.",
+      "Open Staff, edit a staff member and choose their Price level.",
+      "Open Services, edit a service and set its Price by level.",
+      "Book that staff member. Their level's price shows by itself.",
     ],
   },
 ];
@@ -100,9 +100,9 @@ const MORE = [
     clip: "share-service",
     label: "Sharing a service between two staff on a booking.",
     steps: [
-      "Open the booking.",
-      "Tap + Share on the service.",
-      "Pick the second staff member and save.",
+      "Open the booking and tap the service.",
+      "Tap + Share and pick the second staff member.",
+      "It splits half each. Change it if you like, then tap Done.",
     ],
   },
   {
@@ -113,9 +113,9 @@ const MORE = [
     clip: "credit-packs",
     label: "Selling a credit pack to a customer.",
     steps: [
-      "Set up a pack, for example pay $100, get $120.",
-      "At checkout, sell the pack to the customer.",
-      "Next visit, use their credit in one tap.",
+      "Set up a pack in Settings, Payments, Account credit packs.",
+      "At checkout, tap Add gift card, then the Credit pack tab, and pick the pack.",
+      "Take payment. The credit shows on the customer's profile.",
     ],
   },
   {
@@ -126,9 +126,9 @@ const MORE = [
     clip: "loyalty",
     label: "Setting up a loyalty reward on the Loyalty page.",
     steps: [
-      "Open Loyalty.",
-      "Choose the reward you want.",
-      "Save. Customers see their progress when they check in.",
+      "Open Loyalty and choose Punch Card or Points.",
+      "Add your rewards. Turn on starting the card again, or set Most visits a day.",
+      "Tap Save Changes.",
     ],
   },
   {
@@ -138,7 +138,11 @@ const MORE = [
     text: "Who paid, for which booking, and when the money reaches your bank.",
     clip: "deposits",
     label: "The Deposits tab on the Sales page.",
-    steps: ["Open Sales.", "Tap the Deposits tab."],
+    steps: [
+      "Open Sales.",
+      "Tap the Deposits tab.",
+      "Each row shows who paid, the booking, and the day it reaches your bank.",
+    ],
   },
 ];
 
